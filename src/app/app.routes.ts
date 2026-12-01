@@ -6,11 +6,16 @@ import { NaoEncontrada } from './nao-encontrada/nao-encontrada';
 import { Eventos } from './eventos/eventos';
 import { CadastroEvento } from './eventos/pages/cadastro-evento/cadastro-evento';
 import { Empresa } from './empresa/empresa';
+import { Entrar } from './pages/entrar/entrar';
+
+import { Perfil } from './pages/perfil/perfil';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
 
   { path: 'home',   component: Home },
+  { path: 'entrar', component: Entrar },
+  { path: 'perfil', component: Perfil },
   { path: 'pessoa', component: Pessoa },
   { path: 'padrao', component: Padrao },
   { path: 'eventos', component: Eventos },

@@ -1,0 +1,34 @@
+<h2>Entrar</h2>
+
+<form #formulario="ngForm" (ngSubmit)="entrar()">
+  <div>
+    <label for="usuario">Usuário</label>
+    <input
+      id="usuario"
+      name="usuario"
+      [(ngModel)]="usuario"
+      autocomplete="username"
+      required
+    >
+  </div>
+
+  <div>
+    <label for="senha">Senha</label>
+    <input
+      id="senha"
+      name="senha"
+      type="password"
+      [(ngModel)]="senha"
+      autocomplete="current-password"
+      required
+    >
+  </div>
+
+  @if (erro) {
+    <p role="alert">{{ erro }}</p>
+  }
+
+  <button type="submit" [disabled]="formulario.invalid || carregando">
+    {{ carregando ? 'Entrando...' : 'Entrar' }}
+  </button>
+</form>

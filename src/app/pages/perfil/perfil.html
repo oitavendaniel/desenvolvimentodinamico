@@ -1,0 +1,37 @@
+<h2>Meu perfil</h2>
+@if (carregando()) {
+  <p role="status">Carregando perfil...</p>
+}
+@if (perfil(); as p) {
+  <h3>Olá, {{ p.firstName }} {{ p.lastName }}</h3>
+  <p>Usuário: {{ p.username }}</p>
+  <p>E-mail: {{ p.email }}</p>
+  <button type="button" (click)="sair()">Sair</button>
+}
+@if (erro()) {
+  <p role="alert">{{ erro() }}</p>
+  <a routerLink="/entrar">Voltar para o login</a>
+}
+
+<section aria-labelledby="titulo-cep">
+  <h3 id="titulo-cep">Buscar endereço por CEP</h3>
+  <form (ngSubmit)="buscarCep()">
+    <label for="cep">CEP</label>
+    <input id="cep" name="cep" [(ngModel)]="cep" placeholder="40140-110"
+      autocomplete="postal-code" maxlength="9" required [disabled]="buscandoCep()">
+    <button type="submit" [disabled]="buscandoCep()">
+      {{ buscandoCep() ? 'Buscando...' : 'Buscar CEP' }}
+    </button>
+  </form>
+  @if (erroCep()) {
+    <p role="alert">{{ erroCep() }}</p>
+  }
+  @if (endereco(); as e) {
+    <dl aria-live="polite">
+      <dt>Rua</dt><dd>{{ e.rua || 'Não informada' }}</dd>
+      <dt>Bairro</dt><dd>{{ e.bairro || 'Não informado' }}</dd>
+      <dt>Cidade</dt><dd>{{ e.cidade }}</dd>
+      <dt>UF</dt><dd>{{ e.uf }}</dd>
+    </dl>
+  }
+</section>
