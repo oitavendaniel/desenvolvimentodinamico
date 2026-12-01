@@ -1,0 +1,68 @@
+.participantes {
+  padding: clamp(16px, 4vw, 28px);
+  background: var(--cartao);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.cabecalho h2 {
+  margin: 0;
+  color: var(--azul-escuro);
+}
+
+.acao {
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: var(--azul);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.acao:hover {
+  background: var(--azul-claro);
+}
+
+.acao:focus-visible {
+  outline: 2px solid var(--azul-claro);
+  outline-offset: 3px;
+}
+
+.lista {
+  margin: 0;
+  padding-inline-start: 24px;
+}
+
+.lista li {
+  padding-block: 10px;
+  overflow-wrap: anywhere;
+}
+
+.lista li + li {
+  border-top: 1px solid var(--linha);
+}
+
+.lista li::marker {
+  color: var(--azul-claro);
+}
+
+.mensagem {
+  margin: 16px 0 0;
+  color: var(--tinta-2);
+}
+
+.erro {
+  color: var(--erro);
+}

@@ -17,7 +17,7 @@
   </div>
 
 
-  <form [formGroup]="pessoaForm">
+  <form [formGroup]="pessoaForm" (ngSubmit)="modoEdicao ? atualizar() : salvar()">
 
 
     <!-- ========================================= -->
@@ -667,9 +667,8 @@
       @if (!modoEdicao) {
 
         <button
-          type="button"
+          type="submit"
           class="btn btn-primary"
-          (click)="salvar()"
         >
           Salvar
         </button>
@@ -679,9 +678,8 @@
       @else {
 
         <button
-          type="button"
+          type="submit"
           class="btn btn-primary"
-          (click)="atualizar()"
         >
           Atualizar
         </button>
@@ -689,6 +687,18 @@
       }
 
     </div>
+
+    @if (tentouSalvar && pessoaForm.invalid) {
+      <p class="erro" role="alert">Confira os campos indicados antes de salvar.</p>
+    }
+
+    @if (erroAoSalvar) {
+      <p class="erro" role="alert">{{ erroAoSalvar }}</p>
+    }
+
+    @if (confirmacao) {
+      <p role="status">{{ confirmacao }}</p>
+    }
 
   </form>
 

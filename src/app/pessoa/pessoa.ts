@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { PessoaModel } from './pessoa.model';
+import { cadastrarPessoa } from './pessoa.armazenamento';
 
 import {
   FormBuilder,
@@ -29,6 +31,9 @@ export class Pessoa {
   pessoaForm: FormGroup;
 
   modoEdicao = false;
+  tentouSalvar = false;
+  erroAoSalvar = '';
+  confirmacao = '';
 
   camposComErroNumerico: { [key: string]: boolean } = {};
 
@@ -173,26 +178,26 @@ export class Pessoa {
   }
 
   salvar(): void {
+    this.tentouSalvar = true;
+    this.erroAoSalvar = '';
+    this.confirmacao = '';
 
     if (this.pessoaForm.invalid) {
-
       this.pessoaForm.markAllAsTouched();
-
       return;
     }
 
-    console.log(
-      'Pessoa cadastrada:',
-      this.pessoaForm.value
-    );
+    const pessoa: PessoaModel = this.pessoaForm.getRawValue();
 
-    alert(
-      'Pessoa cadastrada com sucesso!'
-    );
+    try {
+      cadastrarPessoa(pessoa);
+    } catch {
+      this.erroAoSalvar = 'N?o foi poss?vel salvar a pessoa neste navegador. Tente novamente.';
+      return;
+    }
 
-    this.pessoaForm.reset();
-
-    this.camposComErroNumerico = {};
+    this.limpar();
+    this.confirmacao = 'Pessoa cadastrada com sucesso!';
   }
 
   atualizar(): void {
@@ -222,6 +227,9 @@ export class Pessoa {
   }
 
   limpar(): void {
+    this.tentouSalvar = false;
+    this.erroAoSalvar = '';
+    this.confirmacao = '';
 
     this.pessoaForm.reset();
 

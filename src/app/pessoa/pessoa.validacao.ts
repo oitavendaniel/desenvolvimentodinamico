@@ -1,8 +1,8 @@
-import { AbstractControl } from '@angular/forms';
+import { AbstractControl, ValidationErrors } from '@angular/forms';
 
 export function validarDataNascimento(
   control: AbstractControl
-): string | null {
+): ValidationErrors | null {
 
   if (!control.value) {
     return null;
@@ -21,11 +21,11 @@ export function validarDataNascimento(
   );
 
   if (data < minimo) {
-    return 'A data mínima é 01/01/1920.';
+    return { dataMinima: true };
   }
 
   if (data > maximo) {
-    return 'A data máxima é 31/12/2002.';
+    return { dataMaxima: true };
   }
 
   return null;
@@ -34,14 +34,14 @@ export function validarDataNascimento(
 
 export function validarApenasNumeros(
   control: AbstractControl
-): string | null {
+): ValidationErrors | null {
 
   if (!control.value) {
     return null;
   }
 
   if (!/^\d+$/.test(control.value)) {
-    return 'Digite apenas números.';
+    return { apenasNumeros: true };
   }
 
   return null;
@@ -50,14 +50,14 @@ export function validarApenasNumeros(
 
 export function validarCpf(
   control: AbstractControl
-): string | null {
+): ValidationErrors | null {
 
   if (!control.value) {
     return null;
   }
 
   if (!/^\d{11}$/.test(control.value)) {
-    return 'O CPF deve conter 11 números.';
+    return { cpfInvalido: true };
   }
 
   return null;
@@ -66,14 +66,14 @@ export function validarCpf(
 
 export function validarRg(
   control: AbstractControl
-): string | null {
+): ValidationErrors | null {
 
   if (!control.value) {
     return null;
   }
 
   if (!/^\d{1,11}$/.test(control.value)) {
-    return 'O RG deve conter no máximo 11 números.';
+    return { rgInvalido: true };
   }
 
   return null;
@@ -82,14 +82,14 @@ export function validarRg(
 
 export function validarTelefone(
   control: AbstractControl
-): string | null {
+): ValidationErrors | null {
 
   if (!control.value) {
     return null;
   }
 
   if (!/^\d{10,11}$/.test(control.value)) {
-    return 'O telefone deve conter 10 ou 11 números.';
+    return { telefoneInvalido: true };
   }
 
   return null;
@@ -98,14 +98,14 @@ export function validarTelefone(
 
 export function validarCelular(
   control: AbstractControl
-): string | null {
+): ValidationErrors | null {
 
   if (!control.value) {
     return null;
   }
 
   if (!/^\d{11}$/.test(control.value)) {
-    return 'O celular deve conter 11 números.';
+    return { celularInvalido: true };
   }
 
   return null;
@@ -114,14 +114,14 @@ export function validarCelular(
 
 export function validarCep(
   control: AbstractControl
-): string | null {
+): ValidationErrors | null {
 
   if (!control.value) {
     return null;
   }
 
   if (!/^\d{8}$/.test(control.value)) {
-    return 'O CEP deve conter 8 números.';
+    return { cepInvalido: true };
   }
 
   return null;
@@ -130,14 +130,14 @@ export function validarCep(
 
 export function validarNumero(
   control: AbstractControl
-): string | null {
+): ValidationErrors | null {
 
   if (!control.value) {
     return null;
   }
 
   if (!/^\d+$/.test(control.value)) {
-    return 'O número deve conter apenas números.';
+    return { numeroInvalido: true };
   }
 
   return null;
